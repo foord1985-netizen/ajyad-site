@@ -333,7 +333,7 @@
 
     .gallery-card img {
       width: 100%;
-      height: 260px;
+      height: 270px;
       object-fit: cover;
       display: block;
       background-color: #E2E8F0;
@@ -359,6 +359,12 @@
       text-decoration: none;
       font-size: 0.85rem;
       font-weight: 600;
+      transition: 0.2s;
+    }
+
+    .btn-order-design:hover {
+      background: var(--gold-accent);
+      color: #fff;
     }
 
     /* جدول المواصفات الهندسية */
@@ -539,70 +545,14 @@
     </div>
   </div>
 
-  <!-- معرض الصور التفاعلي -->
+  <!-- معرض الصور التفاعلي الديناميكي -->
   <section class="container" id="gallery">
     <div class="section-title">
       <h2>أحدث تشكيلات بديل الرخام المنفذة في الرياض</h2>
       <p>اختر التصميم المناسب لمجلسك أو خلفية الشاشة واطلبه مباشرة عبر واتساب</p>
     </div>
 
-    <div class="gallery-grid">
-      <div class="gallery-card">
-        <img src="images/1.jpg" alt="بديل رخام أبيض عروق متناظرة خلفية تلفزيون الرياض">
-        <div class="gallery-info">
-          <h4>كود #101 - أبيض ملكي متناظر</h4>
-          <a href="https://wa.me/966580996174?text=مرحباً%20أجياد،%20أرغب%20في%20الاستفسار%20عن%20بديل%20رخام%20كود%20101" target="_blank" class="btn-order-design">اطلب التصميم</a>
-        </div>
-      </div>
-
-      <div class="gallery-card">
-        <img src="images/2.jpg" alt="بديل رخام لوحة فنية ذهبية فاخرة للمجالس بالرياض">
-        <div class="gallery-info">
-          <h4>كود #102 - لوحة فنية ذهبية</h4>
-          <a href="https://wa.me/966580996174?text=مرحباً%20أجياد،%20أرغب%20في%20الاستفسار%20عن%20بديل%20رخام%20كود%20102" target="_blank" class="btn-order-design">اطلب التصميم</a>
-        </div>
-      </div>
-
-      <div class="gallery-card">
-        <img src="images/3.jpg" alt="بديل رخام أونيكس عروق ليزرية ملونة الرياض">
-        <div class="gallery-info">
-          <h4>كود #103 - عروق ليزرية متدرجة</h4>
-          <a href="https://wa.me/966580996174?text=مرحباً%20أجياد،%20أرغب%20في%20الاستفسار%20عن%20بديل%20رخام%20كود%20103" target="_blank" class="btn-order-design">اطلب التصميم</a>
-        </div>
-      </div>
-
-      <div class="gallery-card">
-        <img src="images/4.jpg" alt="بديل رخام أبيض بعروق ذهبية بارزة للصالة الرياض">
-        <div class="gallery-info">
-          <h4>كود #104 - أبيض بعروق ذهبية</h4>
-          <a href="https://wa.me/966580996174?text=مرحباً%20أجياد،%20أرغب%20في%20الاستفسار%20عن%20بديل%20رخام%20كود%20104" target="_blank" class="btn-order-design">اطلب التصميم</a>
-        </div>
-      </div>
-
-      <div class="gallery-card">
-        <img src="images/5.jpg" alt="بديل رخام بني ملكي مع بديل خشب الرياض">
-        <div class="gallery-info">
-          <h4>كود #105 - بني إمبراطوري فاخر</h4>
-          <a href="https://wa.me/966580996174?text=مرحباً%20أجياد،%20أرغب%20في%20الاستفسار%20عن%20بديل%20رخام%20كود%20105" target="_blank" class="btn-order-design">اطلب التصميم</a>
-        </div>
-      </div>
-
-      <div class="gallery-card">
-        <img src="images/6.jpg" alt="بديل رخام أسود بعروق بيضاء وذهبية الرياض">
-        <div class="gallery-info">
-          <h4>كود #106 - أسود ملكي بعروق بيضاء</h4>
-          <a href="https://wa.me/966580996174?text=مرحباً%20أجياد،%20أرغب%20في%20الاستفسار%20عن%20بديل%20رخام%20كود%20106" target="_blank" class="btn-order-design">اطلب التصميم</a>
-        </div>
-      </div>
-
-      <div class="gallery-card">
-        <img src="images/7.jpg" alt="بديل رخام رمادي مع عروق ذهبية للشاشات بالرياض">
-        <div class="gallery-info">
-          <h4>كود #107 - رمادي عصري بعروق ذهبية</h4>
-          <a href="https://wa.me/966580996174?text=مرحباً%20أجياد،%20أرغب%20في%20الاستفسار%20عن%20بديل%20رخام%20كود%20107" target="_blank" class="btn-order-design">اطلب التصميم</a>
-        </div>
-      </div>
-    </div>
+    <div class="gallery-grid" id="dynamicGallery"></div>
   </section>
 
   <!-- جدول المواصفات الفنية -->
@@ -694,8 +644,32 @@
     <p>© 2026 أجياد للديكور - توريد وتركيب ألواح بديل الرخام والكلادينج في الرياض | جوال: 0580996174</p>
   </footer>
 
-  <!-- برمجة الحاسبة الذكية -->
+  <!-- برمجة المعرض التلقائي والحاسبة الذكية -->
   <script>
+    // 1. توليد معرض الصور الـ 16 بصيغة .jpeg مع حماية تلقائية
+    const totalImages = 16;
+    const galleryContainer = document.getElementById('dynamicGallery');
+
+    for (let i = 1; i <= totalImages; i++) {
+      const codeNum = 100 + i;
+      const waText = encodeURIComponent(`مرحباً أجياد، أرغب في الاستفسار عن بديل رخام كود #${codeNum}`);
+      
+      const card = document.createElement('div');
+      card.className = 'gallery-card';
+      card.innerHTML = `
+        <img src="images/${i}.jpeg" 
+             alt="توريد وتركيب بديل رخام الرياض كود ${codeNum}" 
+             loading="lazy"
+             onerror="if(!this.dataset.triedJpg){this.dataset.triedJpg='1';this.src='images/${i}.jpg';}else{this.parentElement.style.display='none';}">
+        <div class="gallery-info">
+          <h4>كود #${codeNum} - بديل رخام فاخر</h4>
+          <a href="https://wa.me/966580996174?text=${waText}" target="_blank" class="btn-order-design">اطلب التصميم</a>
+        </div>
+      `;
+      galleryContainer.appendChild(card);
+    }
+
+    // 2. برمجة الحاسبة الذكية
     function calculatePanels() {
       const width = parseFloat(document.getElementById('wallWidth').value) || 0;
       const height = parseFloat(document.getElementById('wallHeight').value) || 0;
@@ -703,12 +677,10 @@
       const district = document.getElementById('district').value.trim() || 'الرياض';
 
       const panelWidth = 1.22; // عرض اللوح 122 سم
-      let panelHeight = 2.44;
       let sizeLabel = "122×244 سم";
       let note = "مناسب للارتفاعات القياسية";
 
       if (height > 2.44) {
-        panelHeight = 2.90;
         sizeLabel = "122×290 سم";
         note = "يغطي الارتفاع بالكامل بدون وصلات أفقية";
       }
